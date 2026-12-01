@@ -25,6 +25,9 @@
     "input": "synthetic eight-page PDF",
     "retriever": "vidore/colqwen2-v1.0",
     "processor": "vidore/colqwen2-base",
+    "transformers": "4.53.3",
+    "colpali_engine": "0.3.12",
+    "pymupdf": "1.26.5",
     "protocol": "M=3, H=4, K=8",
     "gold_used": false,
     "output_validated": true
