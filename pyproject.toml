@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muster-retrieval"
+version = "0.1.0"
+description = "MUSTER: set-conditioned graph traversal and evidence selection"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+inference = [
+  "accelerate==1.12.0",
+  "colpali-engine==0.3.12",
+  "pillow==11.3.0",
+  "pymupdf==1.26.6",
+  "transformers==4.57.1",
+]
+
+[project.scripts]
+muster-infer = "residual_evidence_graph.pdf_inference:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MUSTER: set-conditioned graph traversal and residual evidence retrieval.">
+  <title>MUSTER</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="MUSTER home"><i>M</i><span>MUSTER</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#inference">Inference</a>
+      <a href="#availability">Availability</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Multi-page multimodal evidence retrieval</p>
+        <h1>Retrieve what the current evidence set is still missing.</h1>
+        <p class="lede">MUSTER explores a page graph and selects complementary pages with one shared residual-coverage objective. It is training-free and works on top of existing document retrievers.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#inference">Run on your PDF</a>
+          <a class="button" href="#method">Explore the method</a>
+        </div>
+        <dl class="protocol">
+          <div><dt>M</dt><dd>3 seeds</dd></div>
+          <div><dt>H</dt><dd>4 pages</dd></div>
+          <div><dt>K</dt><dd>8 evidence pages</dd></div>
+        </dl>
+      </div>
+
+      <div class="method-player" data-player>
+        <header><span>Residual evidence selection</span><b data-step-label>Candidate comparison</b></header>
+        <div class="question-card"><small>Question needs</small><p><mark class="blue">visual structure</mark> and <mark class="orange">supporting text</mark></p></div>
+        <div class="player-grid">
+          <div class="needs">
+            <span class="need blue"><i></i>Structure</span>
+            <span class="need orange"><i></i>Text detail</span>
+          </div>
+          <div class="candidates" aria-label="Illustrative candidate utilities">
+            <div class="candidate" data-candidate="0"><span>Page A</span><i style="--w:46%"></i></div>
+            <div class="candidate" data-candidate="1"><span>Page B</span><i style="--w:71%"></i></div>
+            <div class="candidate" data-candidate="2"><span>Page C</span><i style="--w:89%"></i></div>
+            <div class="candidate" data-candidate="3"><span>Page D</span><i style="--w:34%"></i></div>
+          </div>
+        </div>
+        <div class="evidence-set"><small>Current evidence set</small><div><span class="page blue">Structure</span><b>+</b><span class="page orange" data-new-page>Missing</span></div></div>
+        <p class="player-note" data-player-note>Candidate C contributes the most uncovered evidence.</p>
+        <div class="player-dots" aria-label="Animation step"><button class="active" data-player-dot="0" aria-label="Step 1"></button><button data-player-dot="1" aria-label="Step 2"></button><button data-player-dot="2" aria-label="Step 3"></button></div>
+      </div>
+    </section>
+
+    <section class="abstract band">
+      <div class="shell narrow">
+        <p class="eyebrow">Abstract</p>
+        <h2>Complete evidence, not isolated relevance.</h2>
+        <p>Document questions often require facts distributed across prose, tables, and diagrams. Pointwise retrieval can repeatedly select relevant but redundant pages. MUSTER conditions every traversal and selection decision on the evidence already collected, rewarding the page that adds the most remaining textual and visual coverage.</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="method">
+      <div class="section-heading"><p class="eyebrow">Method</p><h2>One objective from graph exploration to the final set.</h2></div>
+      <div class="steps">
+        <article><span>Offline</span><h3>Connect pages</h3><p>Adjacency, explicit references, and retriever-specific semantic Top-3 neighbors form a directed page graph.</p></article>
+        <article><span>Explore</span><h3>Follow residual utility</h3><p>Three native seeds start routes of at most four pages. Earlier routes update the shared evidence state.</p></article>
+        <article><span>Select</span><h3>Build a complementary Top-8</h3><p>Greedy residual selection repeatedly chooses the candidate that covers the largest remaining evidence gap.</p></article>
+      </div>
+      <div class="formula"><span>Evidence</span><b>E(S,q) = T(S,q) + (1 − T(S,q))V(S,q)</b><span>Utility</span><b>ΔE(p | S,q) + β · Prior(p)</b></div>
+    </section>
+
+    <section class="section results" id="results">
+      <div class="shell">
+        <div class="section-heading"><p class="eyebrow">Evaluation</p><h2>Consistent gains across three document settings.</h2><p>Bars are fixed and report the values used in the paper tables.</p></div>
+        <div class="result-tabs" role="tablist" aria-label="Benchmark results">
+          <button class="active" role="tab" aria-selected="true" data-result-tab="muster">MUSTER-Bench</button>
+          <button role="tab" aria-selected="false" data-result-tab="mmlong">MMLongBench-Doc</button>
+          <button role="tab" aria-selected="false" data-result-tab="finrag">FinRAGBench-V</button>
+        </div>
+        <div class="result-panels">
+          <section class="result-panel active" data-result-panel="muster">
+            <h3>Complete evidence at K=8</h3>
+            <div class="metric-table"><div class="metric-head"><span>Retriever</span><span>All@8</span><span>MP-All@8</span></div><div class="metric-row"><strong>ColQwen2</strong><span>68.36 <i>→</i> <b>71.37</b></span><span>46.98 <i>→</i> <b>54.74</b></span></div><div class="metric-row"><strong>M3DocRAG</strong><span>63.88 <i>→</i> <b>70.68</b></span><span>40.73 <i>→</i> <b>53.99</b></span></div></div>
+          </section>
+          <section class="result-panel" data-result-panel="mmlong" hidden>
+            <h3>Retrieval and open-ended QA at K=8</h3>
+            <div class="metric-table"><div class="metric-head"><span>Retriever</span><span>All@8</span><span>MP-All@8</span></div><div class="metric-row"><strong>ColQwen2</strong><span>69.15 <i>→</i> <b>71.99</b></span><span>48.25 <i>→</i> <b>51.75</b></span></div><div class="metric-row"><strong>M3DocRAG</strong><span>65.25 <i>→</i> <b>67.38</b></span><span>42.98 <i>→</i> <b>47.37</b></span></div></div>
+          </section>
+          <section class="result-panel" data-result-panel="finrag" hidden>
+            <h3>English-subset retrieval at K=8</h3>
+            <div class="metric-table"><div class="metric-head"><span>Retriever</span><span>nDCG@10</span><span>MP-All@8</span></div><div class="metric-row"><strong>ColQwen2</strong><span>70.77 <i>→</i> <b>75.72</b></span><span>36.54 <i>→</i> <b>42.31</b></span></div><div class="metric-row"><strong>M3DocRAG</strong><span>59.13 <i>→</i> <b>67.25</b></span><span>19.23 <i>→</i> <b>30.77</b></span></div></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="inference">
+      <div class="section-heading"><p class="eyebrow">Code release</p><h2>From PDF to evidence pages in one container.</h2><p>The image downloads the official public retriever on first use. No benchmark data is bundled.</p></div>
+      <pre><code>docker run --rm --gpus all \
+  -v "$PWD/inputs:/inputs:ro" \
+  -v "$PWD/outputs:/outputs" \
+  -v "$PWD/hf-cache:/opt/huggingface" \
+  ghcr.io/LAB_ORG/muster:latest \
+  --pdf /inputs/manual.pdf \
+  --question "Your question" \
+  --output /outputs/retrieval.json</code></pre>
+      <p class="placeholder-note">Replace <code>LAB_ORG</code> after the lab repository is selected.</p>
+    </section>
+
+    <section class="section availability" id="availability">
+      <div class="shell availability-grid">
+        <div><p class="eyebrow">Availability</p><h2>Code and inference are public; the evaluation corpus is not redistributed.</h2></div>
+        <div><p>The defense-manual corpus and benchmark annotations are excluded because redistribution is not permitted. Public users can run MUSTER on their own PDFs, inspect every algorithmic component, and execute the unit tests. Exact paper-table reproduction requires separately authorized access to the evaluation data.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>MUSTER</span><span>Code-only public release</span></footer>
+</body>
+</html>

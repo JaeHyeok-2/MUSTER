@@ -1,0 +1,17 @@
+{
+  "protocol": "muster-m3-h4-k8-code-release",
+  "executed_sources": {
+    "core.py": "a581d419e73e3c793f4f6f821827976e9704d0f8059bb8815fd2ee3b45432632",
+    "query_unit_production_module.py": "7de75827f4671ceba51496244a8b163da5f27e00abd370320e5983fe3ef34ab1",
+    "benchmark_adapter.py": "a0544197788a2e68340e6a2a9173567a12fc83d880b2d3fe9d605734fccb4172"
+  },
+  "reported_configuration": {
+    "M": 3,
+    "H": 4,
+    "K": 8,
+    "auxiliary_routes": 0,
+    "traversal_beta": 0.25,
+    "final_beta": 0.0,
+    "final_prior_map": "zeros"
+  }
+}

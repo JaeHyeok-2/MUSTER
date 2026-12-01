@@ -1,0 +1,34 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Never commit model/data artifacts or experiment caches.
+checkpoints/
+models/
+data/
+cache/
+caches/
+runs/
+results/
+outputs/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.joblib
+*.pkl
+*.pickle
+*.lock
+*.log
+
+# Local supplementary site contains non-redistributable benchmark pages.
+5143_MUSTER_Supplementary_Material/

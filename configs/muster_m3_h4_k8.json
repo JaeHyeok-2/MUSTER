@@ -1,0 +1,18 @@
+{
+  "protocol": "muster-m3-h4-k8",
+  "initial_seeds": 3,
+  "route_horizon": 4,
+  "route_horizon_includes_seed": true,
+  "initial_pool_k": 8,
+  "final_k": 8,
+  "edge_types": ["adjacent", "reference", "semantic"],
+  "semantic_top_k": 3,
+  "visual_neighbors": 8,
+  "auxiliary_routes": 0,
+  "fusion": "residual_noisy_or",
+  "traversal_structural_weight": 0.25,
+  "final_structural_weight": 0.0,
+  "final_prior_map": "zeros",
+  "cross_route_evidence_sharing": true,
+  "gold_used_during_retrieval": false
+}

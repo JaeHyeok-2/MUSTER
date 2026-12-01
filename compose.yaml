@@ -1,0 +1,12 @@
+services:
+  muster:
+    build: .
+    image: muster:latest
+    gpus: all
+    volumes:
+      - ./inputs:/inputs:ro
+      - ./outputs:/outputs
+      - muster-hf-cache:/opt/huggingface
+
+volumes:
+  muster-hf-cache:

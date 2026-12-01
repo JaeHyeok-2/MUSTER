@@ -1,0 +1,23 @@
+{
+  "validated_on": "2026-12-01",
+  "unit_tests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "query_unit_parity": {
+    "questions_checked": 2190,
+    "exact_matches": 2190,
+    "mismatches": 0
+  },
+  "core_source_parity": {
+    "sha256": "a581d419e73e3c793f4f6f821827976e9704d0f8059bb8815fd2ee3b45432632",
+    "matches_recorded_execution": true
+  },
+  "release_artifact_scan": {
+    "checkpoints": 0,
+    "model_weights": 0,
+    "embedding_caches": 0,
+    "raw_results": 0,
+    "private_absolute_paths": 0
+  }
+}
