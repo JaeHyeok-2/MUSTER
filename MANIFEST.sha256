@@ -1,6 +1,6 @@
 f16a64f85b549a4ecea332a40d0b3268361629fbc8e7224468d8f31887e498ba  ./.dockerignore
 322a9acb7b613ddb0846b2064cae50726fe9f132aaa1bf210c84193912ef245e  ./.github/workflows/docker.yml
-f05e557c42e45b8de6052ff4dc2c13304c8966c4557b4971853ef033aaceabfd  ./.github/workflows/pages.yml
+004b1cc7347ce2e74e03541aa6b8ada6b5089ff7bfcbb9cf7f2aec0ff90fa077  ./.github/workflows/pages.yml
 5d723db4792a65a4fe9cb632ce338e8b84da397653988148007882ce8e7a1eb6  ./.github/workflows/tests.yml
 43c4080b66b506bfef58d657743eee0e4af66cbebe7c8731a430106b9bf93baf  ./.gitignore
 325845650662e399cc8950cef2dd8aec42b08bd80332e058cf6ad5ee2ef739bc  ./Dockerfile
