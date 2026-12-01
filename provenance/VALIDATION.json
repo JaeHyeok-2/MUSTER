@@ -19,5 +19,14 @@
     "embedding_caches": 0,
     "raw_results": 0,
     "private_absolute_paths": 0
+  },
+  "user_pdf_inference_smoke": {
+    "passed": true,
+    "input": "synthetic eight-page PDF",
+    "retriever": "vidore/colqwen2-v1.0",
+    "processor": "vidore/colqwen2-base",
+    "protocol": "M=3, H=4, K=8",
+    "gold_used": false,
+    "output_validated": true
   }
 }

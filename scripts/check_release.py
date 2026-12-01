@@ -17,7 +17,7 @@ FORBIDDEN_PARTS = {
     "data", "models", "outputs", "results", "runs",
 }
 MAX_FILE_BYTES = 5 * 1024 * 1024
-LOCAL_PRIVATE_DIRS = {"5143_MUSTER_Supplementary_Material"}
+LOCAL_PRIVATE_DIRS = {".git", "5143_MUSTER_Supplementary_Material"}
 
 
 def main():

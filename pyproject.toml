@@ -17,7 +17,7 @@ inference = [
   "accelerate==1.12.0",
   "colpali-engine==0.3.12",
   "pillow==11.3.0",
-  "pymupdf==1.26.6",
+  "pymupdf==1.26.5",
   "transformers==4.57.1",
 ]
 

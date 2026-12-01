@@ -70,6 +70,7 @@ def render_pdf(pdf_path, output_dir, dpi):
 
 def load_model(model_id, device):
     from colpali_engine.models import ColQwen2, ColQwen2Processor
+    from huggingface_hub import hf_hub_download
 
     dtype = torch.bfloat16 if device.startswith("cuda") else torch.float32
     model = ColQwen2.from_pretrained(
@@ -77,8 +78,19 @@ def load_model(model_id, device):
         torch_dtype=dtype,
         device_map=device,
     ).eval()
-    processor = ColQwen2Processor.from_pretrained(model_id)
-    return model, processor
+    # Adapter repositories can contain an empty additional_chat_templates
+    # directory that recent Transformers releases cannot parse. The processor
+    # is inherited unchanged from the adapter's declared base model.
+    processor_id = model_id
+    try:
+        adapter_path = hf_hub_download(model_id, "adapter_config.json")
+        adapter = json.loads(Path(adapter_path).read_text())
+        processor_id = adapter.get("base_model_name_or_path", model_id)
+    except Exception:
+        pass
+    # ColQwen2 was trained with the slow Qwen2-VL image processor.
+    processor = ColQwen2Processor.from_pretrained(processor_id, use_fast=False)
+    return model, processor, processor_id
 
 
 def encode_pages(rows, model, processor, batch_size):
@@ -209,7 +221,7 @@ def run(args):
     output = args.output.resolve()
     work_dir = args.work_dir.resolve() if args.work_dir else output.parent / f"{args.pdf.stem}_muster"
     rows = render_pdf(args.pdf.resolve(), work_dir / "pages", args.dpi)
-    model, processor = load_model(args.model, args.device)
+    model, processor, processor_id = load_model(args.model, args.device)
     page_embeddings = encode_pages(rows, model, processor, args.page_batch_size)
     query_tokens = encode_query(args.question, model, processor)
     scores = native_scores(query_tokens, page_embeddings, args.device)
@@ -236,6 +248,7 @@ def run(args):
         "question": args.question,
         "pdf": args.pdf.name,
         "model": args.model,
+        "processor_model": processor_id,
         "native_top8": ranking[:8],
         "muster_top8": result["final_pages"],
         "muster_pages": [page_lookup[page] for page in result["final_pages"]],
